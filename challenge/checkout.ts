@@ -1,11 +1,6 @@
 export {};
 
-// ==========================================
-// 1. SINGLETON: The Logger
-// ==========================================
 class Logger {
-  // TODO: Make this a Singleton!
-  // Hint: private static instance, private constructor, public static getInstance()
   private static instance: Logger;
   private readonly transactions: string[];
 
@@ -26,15 +21,9 @@ class Logger {
   }
 }
 
-// ==========================================
-// 2. STRATEGY: The Pricing Strategies
-// ==========================================
 interface PricingStrategy {
   calculate(price: number): number;
 }
-
-// TODO: Create RegularPricing (returns price)
-// TODO: Create VIPPricing (returns price * 0.8)
 
 class RegularPricing implements PricingStrategy {
   private readonly discount: number = 0;
@@ -50,15 +39,9 @@ class VIPPricing implements PricingStrategy {
   }
 }
 
-// ==========================================
-// 3. OBSERVER: The Listeners
-// ==========================================
 interface Observer {
   update(orderId: string): void;
 }
-
-// TODO: Create EmailService class that implements Observer. (Logs "Email sent for order: X")
-// TODO: Create InventoryService class that implements Observer. (Logs "Inventory updated for order: X")
 
 class EmailService implements Observer {
   update(orderId: string): void {
@@ -71,9 +54,7 @@ class InventoryService implements Observer {
     console.log(`Inventory updated for order: ${orderId}`);
   }
 }
-// ==========================================
-// THE CONTEXT: The Checkout System
-// ==========================================
+
 class Checkout {
   private listeners: Observer[] = [];
   private strategy: PricingStrategy;
@@ -82,29 +63,21 @@ class Checkout {
     this.strategy = strategy;
   }
 
-  // Observer Methods
   subscribe(observer: Observer) {
     this.listeners.push(observer);
   }
 
-  // The Main Action
   processOrder(orderId: string, basePrice: number) {
     const logger = Logger.getInstance();
 
-    // 1. Calculate price using Strategy
     const finalPrice = this.strategy.calculate(basePrice);
     logger.log(`Processing order ${orderId} for $${finalPrice}`);
 
-    // 2. Notify Observers
     this.listeners.forEach((listener) => listener.update(orderId));
 
     logger.log(`Order ${orderId} complete!`);
   }
 }
-
-// ==========================================
-// TEST SCRIPT (This should run perfectly when you are done)
-// ==========================================
 
 const email = new EmailService();
 const inventory = new InventoryService();
