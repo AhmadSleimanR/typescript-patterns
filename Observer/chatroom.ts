@@ -1,24 +1,24 @@
-interface Observer{
-    update(message: string): void;
+interface Observer {
+  update(message: string): void;
 }
 
-class ChatRoom{
-    private listeners: Observer[] = [];
+class ChatRoom {
+  private listeners: Observer[] = [];
 
-    join(listener: Observer){
-        this.listeners.push(listener);
-    }
+  join(listener: Observer) {
+    this.listeners.push(listener);
+  }
 
-    sendMessage(message: string){
-        this.listeners.forEach(listener => {
-            listener.update(message);
-        });
-    }
+  sendMessage(message: string) {
+    this.listeners.forEach((listener) => {
+      listener.update(message);
+    });
+  }
 }
 
 // The Listeners
-const logger = { update: (msg) => console.log(`LOG: ${msg}`) };
-const db = { update: (msg) => console.log(`SAVING TO DB: ${msg}`) };
+const logger = { update: (msg: string) => console.log(`LOG: ${msg}`) };
+const db = { update: (msg: string) => console.log(`SAVING TO DB: ${msg}`) };
 
 // Usage
 const room = new ChatRoom();
